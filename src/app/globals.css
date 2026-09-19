@@ -1,26 +1,271 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   FitBU — Design System
+   Premium dark theme · ambient red glow · glassmorphism
+   ============================================================ */
+
+@theme {
+  --color-ink: #050505;
+  --color-ink-soft: #0a0a0b;
+  --color-card: #101012;
+  --color-card-hi: #16161a;
+  --color-line: rgba(255, 255, 255, 0.06);
+  --color-line-hi: rgba(255, 255, 255, 0.1);
+
+  --color-crimson: #e11d33;
+  --color-crimson-deep: #8f0f20;
+  --color-crimson-soft: #ff4d5e;
+  --color-ember: #ff6a3d;
+
+  --color-fg: #f4f4f5;
+  --color-fg-dim: #a1a1aa;
+  --color-fg-faint: #6b6b74;
+
+  --color-good: #34d399;
+  --color-warn: #f59e0b;
+  --color-bad: #ef4444;
+
+  --font-display: var(--font-kanit), "SF Pro Display", system-ui, sans-serif;
+  --font-sans: var(--font-chakra), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+
+  --radius-xl2: 28px;
+  --radius-xl3: 32px;
+
+  --animate-glow-drift: glow-drift 18s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.5s ease-out infinite;
+  --animate-scan: scan 7s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes glow-drift {
+  0%, 100% { transform: translate3d(-6%, -4%, 0) scale(1); }
+  33% { transform: translate3d(8%, 6%, 0) scale(1.15); }
+  66% { transform: translate3d(-4%, 8%, 0) scale(1.05); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { opacity: 0; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  cursor: none;
+}
+@media (pointer: coarse) {
+  body { cursor: auto; }
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Ambient background field ---- */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% -20%, #170608 0%, #070708 42%, #050505 100%);
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  opacity: 0.5;
+}
+.aurora::before {
+  width: 46vw;
+  height: 46vw;
+  top: -14%;
+  left: 6%;
+  background: radial-gradient(circle, rgba(225, 29, 51, 0.5), transparent 62%);
+  animation: var(--animate-glow-drift);
+}
+.aurora::after {
+  width: 40vw;
+  height: 40vw;
+  bottom: -12%;
+  right: 2%;
+  background: radial-gradient(circle, rgba(143, 15, 32, 0.42), transparent 60%);
+  animation: var(--animate-glow-drift) reverse;
+  animation-duration: 22s;
+}
+
+/* ---- Glass surface ---- */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+.glass-hi {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--color-line-hi);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+/* Subtle top edge highlight for cards */
+.edge-light { position: relative; }
+.edge-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), transparent 40%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.text-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #b9b9c0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-crimson-gradient {
+  background: linear-gradient(120deg, #ff4d5e 0%, #e11d33 50%, #8f0f20 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Dot-matrix style numeric emphasis */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.glow-red {
+  box-shadow: 0 0 0 1px rgba(225, 29, 51, 0.2), 0 20px 60px -20px rgba(225, 29, 51, 0.55);
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+::selection { background: rgba(225, 29, 51, 0.35); color: #fff; }
+
+/* ============================================================
+   Advanced gaming FX (ported for the upgraded FitBU theme)
+   ============================================================ */
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(120vh); }
+}
+@keyframes glitch-x {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(20% 0 40% 0); transform: translate(-3px, 0); }
+  40% { clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); }
+  60% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 0); }
+  80% { clip-path: inset(45% 0 35% 0); transform: translate(2px, 0); }
+}
+
+/* Scanline sweep + static grille (apply to a relative container) */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.45;
+}
+
+/* Tech grid backdrop */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(225, 29, 51, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(225, 29, 51, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(120% 90% at 50% 20%, #000 30%, transparent 82%);
+}
+
+/* Notched / tag clip corners for a HUD feel */
+.clip-notch {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+.clip-tag {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.blood-glow {
+  text-shadow: 0 0 24px rgba(225, 29, 51, 0.6), 0 0 60px rgba(225, 29, 51, 0.3);
+}
+
+/* RGB-split glitch text (used by GlitchText) */
+.glitch { position: relative; }
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch::before {
+  color: var(--color-crimson-soft);
+  animation: glitch-x 3s infinite steps(2, jump-none);
+  opacity: 0.7;
+  mix-blend-mode: screen;
+}
+.glitch::after {
+  color: #17e0ff;
+  animation: glitch-x 3.8s infinite reverse steps(2, jump-none);
+  opacity: 0.45;
+  mix-blend-mode: screen;
 }
