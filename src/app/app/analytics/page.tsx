@@ -8,6 +8,7 @@ import { WorkoutChart } from "@/components/charts/WorkoutChart";
 import { WeightChart } from "@/components/charts/WeightChart";
 import { ProteinChart } from "@/components/charts/ProteinChart";
 import { Heatmap } from "@/components/charts/Heatmap";
+import { ReportCard } from "@/components/analytics/ReportCard";
 import { USER } from "@/lib/mock/data";
 
 export default function AnalyticsPage() {
@@ -17,6 +18,8 @@ export default function AnalyticsPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Analytics</h1>
         <p className="mt-1.5 text-sm text-fg-dim">Your training, body and nutrition — visualized.</p>
       </div>
+
+      <ReportCard />
 
       {/* KPI row */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

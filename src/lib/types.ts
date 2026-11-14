@@ -146,3 +146,80 @@ export interface GymSessionState {
   gymId: GymId | null;
   startedAt: number | null;
 }
+
+// ============================================================
+// Leaderboard + Rewards
+// ============================================================
+export interface LeaderboardEntry {
+  rank: number;
+  id: string;
+  name: string;
+  initials: string;
+  department: string;
+  hostel: string;
+  points: number;
+  streak: number;
+  hours: number;      // total gym hours this month
+  sessions: number;   // check-ins this month
+  up: boolean;        // moved up vs last period
+  you?: boolean;
+}
+
+export interface Reward {
+  rankRange: string;  // "1st", "Top 3", "Top 10"
+  title: string;
+  detail: string;
+  icon: string;       // emoji
+}
+
+// ============================================================
+// Steps / Movement
+// ============================================================
+export interface StepDay {
+  day: string;
+  steps: number;
+}
+
+export interface HostelSteps {
+  hostel: string;
+  avgSteps: number;
+  members: number;
+  up: boolean;
+}
+
+// ============================================================
+// Sports @ Bennett
+// ============================================================
+export type SportCategory = "Indoor" | "Outdoor" | "Court" | "Aquatic" | "Track";
+
+export interface Sport {
+  id: string;
+  name: string;
+  icon: string;        // emoji
+  category: SportCategory;
+  accent: string;      // hex
+  members: number;
+}
+
+export interface SportFacility {
+  id: string;
+  name: string;
+  sport: string;
+  location: string;
+  capacity: number;
+  current: number;
+  openUntil: string;
+  bookable: boolean;
+}
+
+export interface Fixture {
+  id: string;
+  sport: string;
+  home: string;
+  away: string;
+  homeScore: number | null;
+  awayScore: number | null;
+  status: "live" | "upcoming" | "final";
+  when: string;
+  venue: string;
+}

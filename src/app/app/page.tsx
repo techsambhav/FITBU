@@ -5,6 +5,7 @@ import { AIRecommendation } from "@/components/home/AIRecommendation";
 import { GymCard } from "@/components/gym/GymCard";
 import { TodayWorkout } from "@/components/home/TodayWorkout";
 import { NutritionSummary } from "@/components/home/NutritionSummary";
+import { QuickAccess } from "@/components/home/QuickAccess";
 import { SectionHeader } from "@/components/ui/Bits";
 
 export default function HomePage() {
@@ -18,6 +19,8 @@ export default function HomePage() {
       </div>
 
       <StatTiles />
+
+      <QuickAccess />
 
       <AIRecommendation />
 
