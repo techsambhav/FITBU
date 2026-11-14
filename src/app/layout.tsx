@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Cursor } from "@/components/fx/Cursor";
 
 export const metadata: Metadata = {
   title: "FitBU — Train Smarter. Beat The Crowd.",
@@ -38,7 +37,6 @@ export default function RootLayout({
       <body className="min-h-full">
         <div className="aurora" aria-hidden />
         <div className="noise" aria-hidden />
-        <Cursor />
         {children}
       </body>
     </html>
