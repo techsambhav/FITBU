@@ -1,23 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Kanit, Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Cursor } from "@/components/fx/Cursor";
-
-const kanit = Kanit({
-  variable: "--font-kanit",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-const chakra = Chakra_Petch({
-  variable: "--font-chakra",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
 
 export const metadata: Metadata = {
   title: "FitBU — Train Smarter. Beat The Crowd.",
@@ -41,10 +24,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${kanit.variable} ${chakra.variable} ${mono.variable} h-full antialiased`}
-    >
+    <html lang="en" className="h-full antialiased">
+      <head>
+        {/* Fonts loaded in the browser (not at build time) so the app never
+            depends on build-host network access to Google Fonts. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-full">
         <div className="aurora" aria-hidden />
         <div className="noise" aria-hidden />

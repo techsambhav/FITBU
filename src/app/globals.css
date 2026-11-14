@@ -26,9 +26,9 @@
   --color-warn: #f59e0b;
   --color-bad: #ef4444;
 
-  --font-display: var(--font-kanit), "SF Pro Display", system-ui, sans-serif;
-  --font-sans: var(--font-chakra), system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-display: "Kanit", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Chakra Petch", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --radius-xl2: 28px;
   --radius-xl3: 32px;

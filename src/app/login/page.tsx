@@ -170,6 +170,17 @@ export default function LoginPage() {
                 <p className="mt-5 text-center text-xs text-fg-faint">
                   No public signup — access is limited to verified Bennett students.
                 </p>
+
+                <div className="mt-5 flex items-center gap-3 text-xs text-fg-faint">
+                  <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => router.push("/app")}
+                  className="mt-4 w-full rounded-2xl border border-line-hi bg-white/[0.03] py-3 text-sm font-medium text-fg-dim transition-colors hover:bg-white/[0.07] hover:text-fg"
+                >
+                  Explore the demo →
+                </button>
               </motion.form>
             ) : (
               <motion.div
